@@ -2,7 +2,7 @@
 
 **English** | [Русский](SoundCloud-Example-RU)
 
-A complete addon example: `SoundCloudExample` (a separate repository/folder).
+A complete addon example: [SoundCloudExample](https://github.com/ArtyomKor/SoundCloudExample) (a separate repository).
 
 - **SoundCloud** station at 90–92 MHz, `SNDCLD`.
 - OAuth 2.1 Authorization Code + PKCE via the browser and a local callback (`BetterRadio.Api.Http.WaitCallback`).
@@ -22,4 +22,4 @@ A complete addon example: `SoundCloudExample` (a separate repository/folder).
 msbuild SoundCloudExample.csproj /p:Configuration=Release
 ```
 
-For details, see the example's `README.md`.
+For details, see the [SoundCloudExample README](https://github.com/ArtyomKor/SoundCloudExample/blob/main/README.md).

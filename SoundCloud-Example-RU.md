@@ -2,7 +2,7 @@
 
 **Русский** | [English](SoundCloud-Example)
 
-Готовый пример аддона: `SoundCloudExample` (отдельный репозиторий/папка).
+Готовый пример аддона: [SoundCloudExample](https://github.com/ArtyomKor/SoundCloudExample) (отдельный репозиторий).
 
 - Станция **SoundCloud** 90–92 МГц, `SNDCLD`.
 - OAuth 2.1 Authorization Code + PKCE через браузер и локальный callback (`BetterRadio.Api.Http.WaitCallback`).
@@ -22,4 +22,4 @@
 msbuild SoundCloudExample.csproj /p:Configuration=Release
 ```
 
-Подробности — в `README.md` примера.
+Подробности — в [README SoundCloudExample](https://github.com/ArtyomKor/SoundCloudExample/blob/main/README.ru.md).
