@@ -18,7 +18,7 @@ Welcome to the **BetterRadio** wiki — a modular in-game radio for My Summer Ca
 
 - Separate stations as modules on the public C# API (`BetterRadio.dll`), without writing Rust.
 - Car radio bands, home stereo, and portable radio.
-- Built-in Yandex Music (76–78 MHz) and Spotify (86–88 MHz) stations.
+- Built-in Yandex Music (76–78 MHz) and Spotify (85–87 MHz) stations.
 - Built-in helpers for add-ons: JSON, HTTP (including cookies), and WebSocket.
 - English UI by default, Russian for Russian-speaking users.
 

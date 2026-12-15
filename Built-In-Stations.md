@@ -10,7 +10,7 @@ Both built-in stations are implemented as regular modules on the public BetterRa
 - Playlist: "My Wave" — requests to the rotor API, resolving direct track URLs, and a URL stream queue. Upcoming tracks are prefetched for faster switching.
 - Ynison: connects via the shared BetterRadio WebSocket API; the phone sees the **BetterRadio** device and can pause/resume, choose tracks/queue, and control volume.
 
-## Spotify (86–88 MHz)
+## Spotify (85–87 MHz)
 
 Two modes:
 
