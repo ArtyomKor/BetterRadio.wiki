@@ -2,7 +2,7 @@
 
 **English** | [Русский](VSIX-Template-RU)
 
-The extension sources live in the `Template/` folder of the BetterRadio repository. The GitHub Actions workflow **Build VSIX template** builds `BetterRadioAddonTemplates.vsix` and uploads it as an artifact.
+The extension sources live in the `Template/` folder of the BetterRadio repository. You can download the ready-to-use template [here](https://github.com/ArtyomKor/BetterRadio/releases/latest/download/BetterRadioAddonTemplates.vsix).
 
 ## Build
 

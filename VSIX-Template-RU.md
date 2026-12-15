@@ -2,7 +2,7 @@
 
 **Русский** | [English](VSIX-Template)
 
-Исходники расширения находятся в папке `Template/` репозитория BetterRadio. GitHub Actions workflow **Build VSIX template** собирает `BetterRadioAddonTemplates.vsix` и загружает его как artifact.
+Исходники расширения находятся в папке `Template/` репозитория BetterRadio. Скачать готовый шаблон можно [здесь](https://github.com/ArtyomKor/BetterRadio/releases/latest/download/BetterRadioAddonTemplates.vsix)
 
 ## Сборка
 

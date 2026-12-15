@@ -23,7 +23,7 @@ In BetterRadio settings, click **Sign in to Yandex Music** and confirm the code 
 Two options:
 
 - **Web player (legacy)**: click **Spotify login window (show/hide)** and sign in to the official web player in the hidden WebView2 window.
-- **Spotify Premium via browser**: click **Spotify Premium: sign in with browser**. `SPOTIFY_CLIENT_ID` must be set at build time (environment variable or `native/.cargo/config.toml`), and the Spotify app redirect URI must be `http://127.0.0.1:8766/callback`.
+- **Spotify Premium via browser**: click **Spotify Premium: sign in with browser**.
 
 ## Frequencies and channels
 
