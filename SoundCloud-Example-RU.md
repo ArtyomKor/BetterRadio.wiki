@@ -7,7 +7,9 @@
 - Станция **SoundCloud** 90–92 МГц, `SNDCLD`.
 - OAuth 2.1 Authorization Code + PKCE через браузер и локальный callback (`BetterRadio.Api.Http.WaitCallback`).
 - Хранение и автообновление токенов (`SoundCloudExample_tokens.json`).
-- Рекомендации: старт из личной ленты `/stream` (или плейлиста), затем добор похожих треков через `/tracks/{id}/related`.
+- Построен на `TrackListStation`: возвращает до 5 треков за вызов `FetchTracks(maxTracks)`; очередью, прогревом и воспроизведением занимается BetterRadio.
+- Заданный `PlaylistUrl` возвращается как ограниченный плейлист (`IsPlaylist` / `PlaylistComplete`), поэтому BetterRadio кэширует весь плейлист в ОЗУ, перемешивает и зацикливает его.
+- В режиме ленты старт идёт из `/stream`, а при запросе ядра добавляются похожие треки через `/tracks/{id}/related`.
 - Использует `BetterRadio.Api.Json` и `BetterRadio.Api.Http`, без своего JSON-парсера и без `System.Net`.
 
 ## Настройка

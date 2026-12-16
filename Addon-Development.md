@@ -82,7 +82,8 @@ BetterRadioApi.RegisterModule(new MyModule());
 
 ## 4. Audio
 
-- **URL queue**: `StartUrlQueue()` + `EnqueueTrack(StationTrack)` — BetterRadio downloads and decodes MP3/AAC/M4A/OGG/FLAC itself. Suitable for most stations.
+- **Track list (recommended)**: inherit `TrackListStation` and implement `FetchTracks(int maxTracks)` returning a `TrackBatch` of up to 5 `ITrack`/`StationTrack` items. BetterRadio handles the URL queue, prefetching, skipping and background refill requests when tracks are about to run out. Set `batch.IsPlaylist = true` (and `PlaylistComplete = true` on the last batch) for a bounded playlist: the core collects all tracks, caches them in RAM, shuffles and loops them until the station stops.
+- **URL queue directly**: `StartUrlQueue()` + `EnqueueTrack(StationTrack)` — BetterRadio downloads and decodes MP3/AAC/M4A/OGG/FLAC itself. Suitable for custom playback logic.
 - **PCM sink**: `StartPcmSink()` + `WritePcm(float[])` — if you generate the audio yourself (44.1 kHz, stereo, float).
 - `GetPendingTrackCount()` returns the number of tracks waiting in the queue.
 - `PrefetchTrack(StationTrack)` / `Http.Prefetch(url)` pre-download the beginning of upcoming tracks. Override `WarmUp()` to preload the first tracks once the world has loaded.

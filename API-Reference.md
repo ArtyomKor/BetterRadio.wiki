@@ -26,6 +26,33 @@ Base class for a station.
 - `WarmUp()` — called once after the game world loads, before any radio is turned on. Use it for background resolution of the first tracks and `Http.Prefetch(...)`; do not block the main thread.
 - `protected Context` — playback context while the station is active.
 
+## TrackListStation / ITrack / TrackBatch
+
+`TrackListStation` is a ready-made base class for stations that play HTTP(S) audio tracks. Implement `FetchTracks(int maxTracks)` (called on a background thread, may block for network requests) and return a `TrackBatch` with up to `TrackListStation.BatchSize` (5) `ITrack` items. The BetterRadio core handles the URL queue, prefetching the next tracks, track transitions and `Skip()`.
+
+```csharp
+public sealed class MyStation : TrackListStation
+{
+    public override StationDescriptor Descriptor { get { return _descriptor; } }
+
+    public override TrackBatch FetchTracks(int maxTracks)
+    {
+        var batch = new TrackBatch();
+        for (int i = 0; i < maxTracks; i++)
+            batch.Add("https://example.com/track" + i + ".mp3", "Title", "Artist", "mp3", 0);
+        // For a bounded looping playlist:
+        // batch.IsPlaylist = true;
+        // batch.PlaylistComplete = true; // on the final batch
+        return batch;
+    }
+}
+```
+
+- `ITrack` — `Id`, `Title`, `Artist`, `Url`, `Extension` (`mp3/aac/m4a/ogg/flac`), `DurationMs`. Implement it for custom track classes, or use the built-in `StationTrack`.
+- `TrackBatch` — `Tracks` (`List<ITrack>`), `Add(ITrack)` / `Add(url, title, artist, ...)`, `Error` (temporary failure text; the engine retries), `IsPlaylist`, `PlaylistComplete`, `Shuffle` (default `true`).
+- **Bounded playlist** (`IsPlaylist = true`): the core fetches batches until `PlaylistComplete`, caches all tracks in RAM (up to 16 MiB per track), shuffles and loops them without re-downloading; the cache is cleared when the station stops. `FetchTracks` is called again whenever the engine needs more tracks for an infinite station.
+- `TrackListStation.OnStart(StationContext)` / `OnStop()` — optional main-thread overrides for credential checks and cleanup.
+
 ## StationDescriptor
 
 `Id`, `Name`, `ShortName` (LCD label), `MinFrequencyMHz`, `MaxFrequencyMHz`, `FrequencyToleranceMHz` (default 0.05), `OnHomeStereo`, `OnPortableRadio`, `ChannelOrder`.

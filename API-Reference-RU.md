@@ -26,6 +26,33 @@
 - `WarmUp()` — вызывается один раз после загрузки игрового мира, до включения радио. Используйте для фонового резолва первых треков и `Http.Prefetch(...)`; не блокируйте главный поток.
 - `protected Context` — контекст во время работы станции.
 
+## TrackListStation / ITrack / TrackBatch
+
+`TrackListStation` — готовый базовый класс для станций, играющих HTTP(S)-треки. Реализуйте `FetchTracks(int maxTracks)` (вызывается в фоновом потоке, можно делать сетевые запросы) и возвращайте `TrackBatch` до `TrackListStation.BatchSize` (5) треков `ITrack`. Ядро BetterRadio само занимается URL-очередью, прогревом следующих треков, сменой треков и `Skip()`.
+
+```csharp
+public sealed class MyStation : TrackListStation
+{
+    public override StationDescriptor Descriptor { get { return _descriptor; } }
+
+    public override TrackBatch FetchTracks(int maxTracks)
+    {
+        var batch = new TrackBatch();
+        for (int i = 0; i < maxTracks; i++)
+            batch.Add("https://example.com/track" + i + ".mp3", "Title", "Artist", "mp3", 0);
+        // Для ограниченного зацикленного плейлиста:
+        // batch.IsPlaylist = true;
+        // batch.PlaylistComplete = true; // в последнем батче
+        return batch;
+    }
+}
+```
+
+- `ITrack` — `Id`, `Title`, `Artist`, `Url`, `Extension` (`mp3/aac/m4a/ogg/flac`), `DurationMs`. Реализуйте интерфейс для своих классов треков или используйте `StationTrack`.
+- `TrackBatch` — `Tracks` (`List<ITrack>`), `Add(ITrack)` / `Add(url, title, artist, ...)`, `Error` (текст временной ошибки; движок повторит попытку), `IsPlaylist`, `PlaylistComplete`, `Shuffle` (по умолчанию `true`).
+- **Ограниченный плейлист** (`IsPlaylist = true`): ядро запрашивает батчи до `PlaylistComplete`, кэширует все треки в ОЗУ (до 16 МиБ на трек), перемешивает и зацикливает их без повторной загрузки; кэш очищается при остановке станции. Для бесконечной станции `FetchTracks` вызывается снова, когда движку нужны новые треки.
+- `TrackListStation.OnStart(StationContext)` / `OnStop()` — необязательные главнопоточные переопределения для проверки авторизации и очистки.
+
 ## StationDescriptor
 
 `Id`, `Name`, `ShortName` (надпись на LCD), `MinFrequencyMHz`, `MaxFrequencyMHz`, `FrequencyToleranceMHz` (по умолчанию 0.05), `OnHomeStereo`, `OnPortableRadio`, `ChannelOrder`.

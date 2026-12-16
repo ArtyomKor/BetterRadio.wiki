@@ -82,7 +82,8 @@ BetterRadioApi.RegisterModule(new MyModule());
 
 ## 4. Аудио
 
-- **URL-очередь**: `StartUrlQueue()` + `EnqueueTrack(StationTrack)` — BetterRadio сам скачивает и декодирует MP3/AAC/M4A/OGG/FLAC. Подходит для большинства станций.
+- **Список треков (рекомендуется)**: наследуйте `TrackListStation` и реализуйте `FetchTracks(int maxTracks)`, возвращая `TrackBatch` до 5 треков `ITrack`/`StationTrack`. BetterRadio сам занимается URL-очередью, прогревом, пропуском и фоновым дозапросом треков, когда они заканчиваются. Для ограниченного плейлиста задайте `batch.IsPlaylist = true` (и `PlaylistComplete = true` в последнем батче): ядро соберёт все треки, закэширует их в ОЗУ, перемешает и будет зацикливать до остановки станции.
+- **URL-очередь напрямую**: `StartUrlQueue()` + `EnqueueTrack(StationTrack)` — BetterRadio сам скачивает и декодирует MP3/AAC/M4A/OGG/FLAC. Подходит для своей логики воспроизведения.
 - **PCM-приёмник**: `StartPcmSink()` + `WritePcm(float[])` — если вы генерируете звук сами (44.1 кГц, стерео, float).
 - `GetPendingTrackCount()` возвращает число треков в очереди.
 
