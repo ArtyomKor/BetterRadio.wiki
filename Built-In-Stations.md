@@ -6,7 +6,7 @@ All built-in stations are implemented as regular C# modules on the public Better
 
 ## YouTube (74–75 MHz)
 
-- In-game IMGUI window (F8 or the settings button): paste a playlist/mix link and press Load; while the radio is tuned to YouTube, the playlist is shown in the unified queue/history list, click any track to play, the playlist loops continuously and playback starts at a random tune-in position.
+- In-game IMGUI window (F8 or the settings button): paste a playlist/mix link and press Load; until a playlist is loaded the station is hidden from the car/home/portable channel cycles and writes no console reminders. While the radio is tuned to YouTube, the playlist is shown in the unified queue/history list, click any track to play, the playlist loops continuously and playback starts at a random tune-in position.
 - No account/cookies: playlist metadata is fetched via public InnerTube requests; direct audio URLs (AAC/M4A) are resolved lazily per track through the iOS InnerTube producer client first, with Android VR as fallback (iOS URLs handle Range requests past 1 MiB reliably).
 - Works with regular `PL...` playlists and `RD...` mixes; dynamic mixes are tied to the link returned by YouTube.
 - **Cast to TV**: the mod advertises a DIAL device (`BetterRadio`) via SSDP and runs a YouTube Lounge screen session (screen-id secret included); the YouTube mobile app can discover/link it (TV pairing code is shown in the window) and send play/pause/next/seek/queue commands.
