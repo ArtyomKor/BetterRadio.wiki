@@ -29,8 +29,8 @@ Two options:
 
 | Where | Station |
 |-------|---------|
-| Car radio | Yandex Music: 76–78 MHz, Spotify: 85–87 MHz |
-| Home stereo | `YANDEX`, `SPOTIFY` in the channel cycle |
-| Portable radio | `YANDEX`, `SPOTIFY` between the vanilla channels |
+| Car radio | YouTube: 74-75 MHz, Yandex Music: 76-77 MHz, Spotify: 85-86 MHz |
+| Home stereo | `YOUTUBE`, `YANDEX`, `SPOTIFY` in the channel cycle |
+| Portable radio | `YOUTUBE`, `YANDEX`, `SPOTIFY` between the vanilla channels |
 
 Other frequencies and vanilla stations are not affected.

@@ -2,13 +2,13 @@
 
 **Русский** | [English](SoundCloud-Example)
 
-Готовый пример аддона: [SoundCloudExample](https://github.com/ArtyomKor/SoundCloudExample) (отдельный репозиторий).
+Готовый пример аддона: [SoundCloudExample](https://github.com/ArtyomKor/SoundCloudExample) (отдельный репозиторий). Требуется **BetterRadio 2.1.0+**.
 
 - Станция **SoundCloud** 90–92 МГц, `SNDCLD`.
 - OAuth 2.1 Authorization Code + PKCE через браузер и локальный callback (`BetterRadio.Api.Http.WaitCallback`).
 - Хранение и автообновление токенов (`SoundCloudExample_tokens.json`).
-- Построен на `TrackListStation`: возвращает до 5 треков за вызов `FetchTracks(maxTracks)`; очередью, прогревом и воспроизведением занимается BetterRadio.
-- Заданный `PlaylistUrl` возвращается как ограниченный плейлист (`IsPlaylist` / `PlaylistComplete`), поэтому BetterRadio кэширует весь плейлист в ОЗУ, перемешивает и зацикливает его.
+- Построен на `TrackListStation`: возвращает до 5 треков за вызов `FetchTracks(maxTracks)` (он также вызывается до `OnStart` при прогреве после загрузки мира); очередью, прогревом, случайным включением/продолжением, воспроизведением и единым окном очереди/истории занимается BetterRadio.
+- Заданный `PlaylistUrl` возвращается как ограниченный плейлист (`IsPlaylist` / `PlaylistComplete`), поэтому BetterRadio кэширует в ОЗУ до 64 треков (до 16 МиБ на трек), перемешивает и зацикливает их.
 - В режиме ленты старт идёт из `/stream`, а при запросе ядра добавляются похожие треки через `/tracks/{id}/related`.
 - Использует `BetterRadio.Api.Json` и `BetterRadio.Api.Http`, без своего JSON-парсера и без `System.Net`.
 

@@ -18,7 +18,7 @@ Welcome to the **BetterRadio** wiki — a modular in-game radio for My Summer Ca
 
 - Separate stations as modules on the public C# API (`BetterRadio.dll`), without writing Rust.
 - Car radio bands, home stereo, and portable radio.
-- Built-in Yandex Music (76–78 MHz) and Spotify (85–87 MHz) stations.
+- Built-in YouTube (74–75 MHz), Yandex Music (76–77 MHz) and Spotify (85–86 MHz) stations.
 - Built-in helpers for add-ons: JSON, HTTP (including cookies), and WebSocket.
 - English UI by default, Russian for Russian-speaking users.
 
@@ -26,6 +26,6 @@ Welcome to the **BetterRadio** wiki — a modular in-game radio for My Summer Ca
 
 1. Install the [VSIX template](VSIX-Template) (or create a project manually following [Addon-Development](Addon-Development)).
 2. Create a **BetterRadio Addon** project and specify the game paths and `BetterRadio.dll` in the wizard.
-3. Implement a station (subclass `RadioStation`) or a module (`IRadioStationModule`).
+3. Implement a station (usually `TrackListStation`, or `RadioStation` for custom audio pipelines) or a module (`IRadioStationModule`).
 4. Register it in `Mod_OnLoad` via `BetterRadioApi.RegisterStation(...)` / `RegisterModule(...)`.
 5. Build the DLL with `msbuild <Project>.csproj /p:Configuration=Release`.

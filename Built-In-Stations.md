@@ -2,15 +2,22 @@
 
 **English** | [Русский](Built-In-Stations-RU)
 
-Both built-in stations are implemented as regular modules on the public BetterRadio API (`RadioStation` / `IRadioStationModule`) in C#.
+All built-in stations are implemented as regular C# modules on the public BetterRadio API (`IRadioStationModule`): YouTube and Yandex Music use `TrackListStation`, Spotify uses `RadioStation` for its custom WebView2/WASAPI capture pipeline. Yandex Music and Spotify hide their F8 window tabs (`ShowInWindow = false`) and are controlled through the radio/settings; YouTube appears in the unified window.
 
-## Yandex Music (76–78 MHz)
+## YouTube (74–75 MHz)
+
+- In-game IMGUI window (F8 or the settings button): paste a playlist/mix link and press Load; while the radio is tuned to YouTube, the playlist is shown in the unified queue/history list, click any track to play, the playlist loops continuously and playback starts at a random tune-in position.
+- No account/cookies: playlist metadata is fetched via public InnerTube requests; direct audio URLs (AAC/M4A) are resolved lazily per track through the iOS InnerTube producer client first, with Android VR as fallback (iOS URLs handle Range requests past 1 MiB reliably).
+- Works with regular `PL...` playlists and `RD...` mixes; dynamic mixes are tied to the link returned by YouTube.
+- **Cast to TV**: the mod advertises a DIAL device (`BetterRadio`) via SSDP and runs a YouTube Lounge screen session (screen-id secret included); the YouTube mobile app can discover/link it (TV pairing code is shown in the window) and send play/pause/next/seek/queue commands.
+
+## Yandex Music (76–77 MHz)
 
 - Authorization: OAuth Device Flow (button in settings), tokens in `BetterRadio_tokens.json`, refresh via C# HTTP.
-- Playlist: "My Wave" — requests to the rotor API, resolving direct track URLs, and a URL stream queue. Upcoming tracks are prefetched for faster switching.
-- Ynison: connects via the shared BetterRadio WebSocket API; the phone sees the **BetterRadio** device and can pause/resume, choose tracks/queue, and control volume.
+- Playlist: "My Wave" — requests to the rotor API, resolving direct track URLs, and a URL stream queue managed by `TrackListStation` (automatic world-load preload, refill as songs play, resume and random tune-in).
+- Ynison: connects via the shared BetterRadio WebSocket API and `TrackListSession`; the phone sees the **BetterRadio** device and can pause/resume, choose tracks/queue, and control volume.
 
-## Spotify (85–87 MHz)
+## Spotify (85–86 MHz)
 
 Two modes:
 

@@ -29,6 +29,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Template\build.ps1
 - Автопоиск папок My Summer Car / My Winter Car через Steam (`SteamPath`/`InstallPath` и `steamapps\libraryfolders.vdf`).
 - Путь к `BetterRadio.dll` (по умолчанию `<игра>\Mods\BetterRadio.dll`).
 - Имя мода, автор, версия, выбор целевой игры (`Both (MSC + MWC)`, `My Winter Car`, `My Summer Car`).
+- **Station API**: `TrackListStation (new, recommended)` — станция только отдаёт треки через `FetchTracks`, а движок сам делает прогрев, очередь, prefetch, resume и плейлисты; или `RadioStation (old, full control)` — ручное управление `Start`/`Stop`, очередью, PCM/кастомным звуком и т.д.
 - `Setup ModSettings`.
 - Дополнительные ссылки: `PlayMaker`, `Assembly-CSharp`, `cInput`, `UnityEngine.UI`, `0Harmony`, `Assembly-CSharp-firstpass`.
 
@@ -36,6 +37,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Template\build.ps1
 
 - Готовый `.csproj` под .NET 3.5 / Unity 5 с настроенными ссылками и копированием DLL в `Mods`.
 - `<Mod>.cs` с `Mod_OnLoad`, регистрирующим пример `MyStationModule`.
-- `MyStation.cs` — пример `RadioStation` (URL-очередь; замените URL-заглушку).
+- `MyStation.cs` — пример под выбранный API: `TrackListStation` с `FetchTracks` или `RadioStation` с `Start`/`Stop` и прямой URL-очередью.
 - `MyStationModule.cs` — пример `IRadioStationModule` с секцией настроек.
-- Item-шаблоны **BetterRadio Station** и **BetterRadio Station Module** в Add → New Item.
+- Item-шаблоны **BetterRadio Station** (`TrackListStation`) и **BetterRadio Station Module** в Add → New Item.

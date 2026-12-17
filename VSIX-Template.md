@@ -29,6 +29,7 @@ After starting VS: **Create a new project** → search for `BetterRadio Addon`.
 - Auto-detects My Summer Car / My Winter Car folders via Steam (`SteamPath`/`InstallPath` and `steamapps\libraryfolders.vdf`).
 - Sets the path to `BetterRadio.dll` (defaults to `<game>\Mods\BetterRadio.dll`).
 - Mod name, author, version, target game selection (`Both (MSC + MWC)`, `My Winter Car`, `My Summer Car`).
+- **Station API** selection: `TrackListStation (new, recommended)` — only provide tracks via `FetchTracks`, while the engine handles preload, queueing, prefetch, resume and playlists; or `RadioStation (old, full control)` — manually manage `Start`/`Stop`, queues, PCM/custom audio, etc.
 - `Setup ModSettings`.
 - Extra references: `PlayMaker`, `Assembly-CSharp`, `cInput`, `UnityEngine.UI`, `0Harmony`, `Assembly-CSharp-firstpass`.
 
@@ -36,6 +37,6 @@ After starting VS: **Create a new project** → search for `BetterRadio Addon`.
 
 - A ready `.csproj` for .NET 3.5 / Unity 5 with configured references and DLL copying to `Mods`.
 - `<Mod>.cs` with `Mod_OnLoad` registering the `MyStationModule` example.
-- `MyStation.cs` — `RadioStation` example (URL queue; replace the placeholder URL).
+- `MyStation.cs` — example for the selected API: `TrackListStation` with `FetchTracks`, or `RadioStation` with `Start`/`Stop` and direct URL queue.
 - `MyStationModule.cs` — `IRadioStationModule` example with a settings section.
-- Item templates **BetterRadio Station** and **BetterRadio Station Module** under Add → New Item.
+- Item templates **BetterRadio Station** (`TrackListStation`) and **BetterRadio Station Module** under Add → New Item.

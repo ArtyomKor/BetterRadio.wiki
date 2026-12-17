@@ -18,7 +18,7 @@
 
 - Отдельные станции — модули на публичном C# API (`BetterRadio.dll`), без написания Rust.
 - Автомобильные диапазоны, домашняя стереосистема и портативное радио.
-- Готовые станции Яндекс Музыка (76–78 МГц) и Spotify (85–87 МГц).
+- Готовые станции YouTube (74–75 МГц), Яндекс Музыка (76–77 МГц) и Spotify (85–86 МГц).
 - Готовые помощники для аддонов: JSON, HTTP и WebSocket.
 - Английский интерфейс по умолчанию, русский для русскоязычных пользователей.
 
@@ -26,6 +26,6 @@
 
 1. Установи [VSIX-шаблон](VSIX-Template-RU) (или создай проект вручную по [Addon-Development](Addon-Development-RU)).
 2. Создай проект **BetterRadio Addon**, укажи пути к игре и `BetterRadio.dll` в окне мастера.
-3. Реализуй станцию (наследник `RadioStation`) или модуль (`IRadioStationModule`).
+3. Реализуй станцию (обычно `TrackListStation`, либо `RadioStation` для своего аудиопайплайна) или модуль (`IRadioStationModule`).
 4. Зарегистрируй её в `Mod_OnLoad` через `BetterRadioApi.RegisterStation(...)` / `RegisterModule(...)`.
 5. Собери DLL командой `msbuild <Project>.csproj /p:Configuration=Release`.

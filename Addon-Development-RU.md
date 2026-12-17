@@ -12,10 +12,12 @@
 
 ## 2. Минимальная станция
 
+Рекомендуемый базовый класс — `TrackListStation`: возвращайте пачки треков, а BetterRadio сам занимается очередью, прогревом, случайным стартом, продолжением и единым списком очереди/истории в окне.
+
 ```csharp
 using BetterRadio.Api;
 
-public sealed class MyStation : RadioStation
+public sealed class MyStation : TrackListStation
 {
     private readonly StationDescriptor _d = new StationDescriptor(
         "mystation", "My Station (90–92 MHz)", "MYSTN")
@@ -29,17 +31,22 @@ public sealed class MyStation : RadioStation
 
     public override StationDescriptor Descriptor { get { return _d; } }
 
-    public override bool Start(StationContext context)
+    public override TrackBatch FetchTracks(int maxTracks)
     {
-        if (!context.Audio.StartUrlQueue()) return false;
-        context.Audio.EnqueueTrack(new StationTrack(
-            "id1", "https://example.com/track.mp3", "mp3", "Title", "Artist", 0));
-        return true;
-    }
-
-    public override void Stop()
-    {
-        if (Context != null) Context.Audio.Stop();
+        var batch = new TrackBatch();
+        for (int i = 0; i < maxTracks; i++)
+        {
+            batch.Add(
+                "https://example.com/track" + i + ".mp3",
+                "Example Track",
+                "Example Artist",
+                "mp3",
+                0);
+        }
+        // Для ограниченного зацикленного плейлиста:
+        // batch.IsPlaylist = true;
+        // batch.PlaylistComplete = true; // в последнем батче
+        return batch;
     }
 }
 ```
@@ -52,6 +59,8 @@ private void Mod_OnLoad()
     BetterRadioApi.RegisterStation(new MyStation());
 }
 ```
+
+Для собственного аудиотракта или ручного управления очередью наследуйте `RadioStation` напрямую и реализуйте `Start(StationContext)` / `Stop()` через `context.Audio.StartUrlQueue()` / `EnqueueTrack(...)` (или PCM-приёмник). Мастер VSIX умеет генерировать оба варианта.
 
 ## 3. Модуль с настройками
 
@@ -82,10 +91,12 @@ BetterRadioApi.RegisterModule(new MyModule());
 
 ## 4. Аудио
 
-- **Список треков (рекомендуется)**: наследуйте `TrackListStation` и реализуйте `FetchTracks(int maxTracks)`, возвращая `TrackBatch` до 5 треков `ITrack`/`StationTrack`. BetterRadio сам занимается URL-очередью, прогревом, пропуском и фоновым дозапросом треков, когда они заканчиваются. Для ограниченного плейлиста задайте `batch.IsPlaylist = true` (и `PlaylistComplete = true` в последнем батче): ядро соберёт все треки, закэширует их в ОЗУ, перемешает и будет зацикливать до остановки станции.
+- **Список треков (рекомендуется)**: наследуйте `TrackListStation` и реализуйте `FetchTracks(int maxTracks)`, возвращая `TrackBatch` до 5 треков `ITrack`/`StationTrack`. BetterRadio сам занимается URL-очередью, прогревом, пропуском и фоновым дозапросом треков, когда они заканчиваются. Для ограниченного плейлиста задайте `batch.IsPlaylist = true` (и `PlaylistComplete = true` в последнем батче): ядро соберёт все треки, закэширует их в ОЗУ, перемешает и будет зацикливать до остановки станции. Для удалённого управления (синхронизация в стиле Ynison) используйте `Session` (`TrackListSession`): очередь/история и состояние воспроизведения, пауза/громкость, переход через `PlayIndex`/`PlayTrack` или принятие внешней очереди через `ReplaceQueue`; переопределите `OnTrackChanged` для реакции на смену трека.
+- **Игровое окно**: переопределите `RadioStation.BuildWindowUi(StationWindowPanel panel)`, чтобы добавить свои элементы (чарты, плейлисты, настройки) в общее окно BetterRadio (F8). Используйте `panel.AddHeader/AddText/AddSeparator/AddButton/AddSmallButton/AddTextField/AddToggle/BeginHorizontal/EndHorizontal/AddFlexibleSpace/AddSpace/BeginScrollView/EndScrollView`; ядро само рисует текущий трек, кнопки управления и единый список очереди/истории для `TrackListStation`. Задайте `HasCustomWindowContent = true`, если вашей секции нужно дополнительное место, или `ShowInWindow = false`, чтобы скрыть вкладку станции, оставив её доступной на радио.
 - **URL-очередь напрямую**: `StartUrlQueue()` + `EnqueueTrack(StationTrack)` — BetterRadio сам скачивает и декодирует MP3/AAC/M4A/OGG/FLAC. Подходит для своей логики воспроизведения.
 - **PCM-приёмник**: `StartPcmSink()` + `WritePcm(float[])` — если вы генерируете звук сами (44.1 кГц, стерео, float).
 - `GetPendingTrackCount()` возвращает число треков в очереди.
+- `PrefetchTrack(StationTrack)` / `Http.Prefetch(url[, maxBytes[, headers]])` заранее скачивают начало следующих треков. `TrackListStation.WarmUp()` уже сам фоново прогревает/догружает пачки; переопределяйте `RadioStation.WarmUp()` только для своей подготовки.
 
 ## 5. Сеть, JSON и WebSocket
 
